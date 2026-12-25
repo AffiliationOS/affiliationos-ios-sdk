@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test the released SDK
+    runs-on: xcode-27
+    timeout-minutes: 30
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.0.app/Contents/Developer
+    defaults:
+      run:
+        working-directory: Tests
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # Downloads the XCFramework of the release, like an app does.
+      - name: Test on iPhone
+        run: |
+          xcodebuild test -scheme ReleaseTests-Package -derivedDataPath .build/xcode \
+            -destination "platform=iOS Simulator,name=iPhone 18 Pro,OS=27.0"
+
+      - name: Test on iPad
+        run: |
+          xcodebuild test -scheme ReleaseTests-Package -derivedDataPath .build/xcode \
+            -destination "platform=iOS Simulator,name=iPad mini (A17 Pro),OS=27.0"
+
+      - name: Check the signature
+        run: |
+          framework=$(find .build/xcode -name AffiliationOS.xcframework -type d | head -1)
+          codesign --verify --strict "$framework"
+          codesign -dv "$framework" 2>&1 | grep "TeamIdentifier=VJP6DF4A6Y"

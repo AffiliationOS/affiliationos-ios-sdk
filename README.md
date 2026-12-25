@@ -5,6 +5,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/AffiliationOS/affiliationos-ios-sdk/actions/workflows/ci.yml"><img src="https://github.com/AffiliationOS/affiliationos-ios-sdk/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status" /></a>
   <a href="https://github.com/AffiliationOS/affiliationos-ios-sdk/releases"><img src="https://img.shields.io/github/v/release/AffiliationOS/affiliationos-ios-sdk?label=release&color=0A0A0B&labelColor=52525B" alt="Latest release" /></a>
   <img src="https://img.shields.io/badge/iOS-15%2B-0A0A0B?labelColor=52525B" alt="iOS 15 or later" />
   <img src="https://img.shields.io/badge/Xcode-27%2B-0A0A0B?labelColor=52525B" alt="Xcode 27 or later" />
