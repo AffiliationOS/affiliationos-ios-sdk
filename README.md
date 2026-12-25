@@ -65,13 +65,13 @@ You also need:
    https://github.com/AffiliationOS/affiliationos-ios-sdk
    ```
 
-3. Choose **Up to Next Minor Version** from `0.1.0`, then add **AffiliationOS** to your app target.
+3. Choose **Up to Next Minor Version** from `0.2.0`, then add **AffiliationOS** to your app target.
 
 ### Package.swift
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/AffiliationOS/affiliationos-ios-sdk", .upToNextMinor(from: "0.1.0"))
+    .package(url: "https://github.com/AffiliationOS/affiliationos-ios-sdk", .upToNextMinor(from: "0.2.0"))
 ],
 targets: [
     .target(
@@ -164,18 +164,26 @@ Every method throws an `AffiliationOSError`:
 | --- | --- |
 | `.notConfigured` | `AffiliationOS.configure(_:)` was not called first |
 | `.network(URLError)` | AffiliationOS could not be reached |
-| `.requestFailed(statusCode:tag:)` | AffiliationOS refused the request; `tag` tells you why |
+| `.code(.notFound)` | No affiliate has this code |
+| `.code(.disabled)` | The code is no longer active |
+| `.code(.invalid)` | The value cannot be a code |
+| `.customer(.notFound)` | RevenueCat does not know this customer |
+| `.customer(.notEligible)` | The customer already used the app before being referred |
+| `.customer(.alreadyAttributed)` | The customer is attributed to another affiliate |
+| `.project(.notFound)` | No project has the configured ID |
+| `.project(.archived)` | The project is archived |
+| `.requestFailed(statusCode:)` | AffiliationOS refused the request for another reason |
 | `.invalidResponse` | The response could not be read |
 
-Use `tag` to show a helpful message when a customer enters a code:
+Show a helpful message when a customer enters a code:
 
 ```swift
 do {
     let isAttributed = try await claim(code)
     message = isAttributed ? "Code applied!" : "This code can't be applied to your account."
-} catch AffiliationOSError.requestFailed(_, let tag) where tag == "CodeApiError.NotFound" {
+} catch AffiliationOSError.code(.notFound) {
     message = "This code doesn't exist."
-} catch AffiliationOSError.requestFailed(_, let tag) where tag == "CodeApiError.Disabled" {
+} catch AffiliationOSError.code(.disabled) {
     message = "This code is no longer active."
 } catch {
     message = "Something went wrong. Please try again."
@@ -233,8 +241,8 @@ Not yet. RevenueCat is currently the only supported customer provider.
 <br />
 
 Most installs don't come from an affiliate, so `isAttributed` is usually `false`. If you expected a match, check that
-the link was opened on the same device and network, before the first launch, and within your project's click lookback
-window. Call `resetInstallAttribution()` before trying again.
+the link was opened on the same device before the first launch, and within your project's click lookback window.
+Call `resetInstallAttribution()` before trying again.
 
 </details>
 

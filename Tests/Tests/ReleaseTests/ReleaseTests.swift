@@ -73,21 +73,34 @@ struct ReleaseTests {
 		)
 	}
 
-	@Test("A refused code gives the status and the reason")
-	func refusesCode() async {
-		let api = StubAPI(.response(status: 404, body: #"{"_tag":"CodeApiError.NotFound"}"#))
+	@Test("An unknown code has its own error")
+	func refusesUnknownCode() async {
+		let api = StubAPI(.response(status: 404, body: #"{"reason":"code_not_found"}"#))
 
 		let error = await #expect(throws: AffiliationOSError.self) {
 			try await makeSDK(api).claimCode("UNKNOWN", customer: customer)
 		}
 
-		guard case let .requestFailed(statusCode, tag) = error else {
+		guard case .code(.notFound) = error else {
+			Issue.record("Unexpected error: \(String(describing: error))")
+			return
+		}
+	}
+
+	@Test("Any other refusal gives the status")
+	func refusesRequest() async {
+		let api = StubAPI(.response(status: 500, body: "{}"))
+
+		let error = await #expect(throws: AffiliationOSError.self) {
+			try await makeSDK(api).claimCode("CREATOR", customer: customer)
+		}
+
+		guard case let .requestFailed(statusCode) = error else {
 			Issue.record("Unexpected error: \(String(describing: error))")
 			return
 		}
 
-		#expect(statusCode == 404)
-		#expect(tag == "CodeApiError.NotFound")
+		#expect(statusCode == 500)
 	}
 
 	/// The only test allowed to call `configure`: the shared instance is global.
