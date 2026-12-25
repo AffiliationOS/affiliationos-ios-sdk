@@ -246,6 +246,10 @@ Call `resetInstallAttribution()` before trying again.
 
 </details>
 
+## License
+
+The SDK is free to use in your apps with AffiliationOS. The [license](LICENSE) covers every released version.
+
 ## Support
 
 - 📚 Read the [documentation](https://affiliationos.com/docs)
