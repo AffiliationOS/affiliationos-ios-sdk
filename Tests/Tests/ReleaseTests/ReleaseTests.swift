@@ -58,7 +58,7 @@ struct ReleaseTests {
 	func claimsCode() async throws {
 		let api = StubAPI(.attributed(true))
 
-		let attribution = try await makeSDK(api, projectId: "project-1").claimCode("CREATOR", customer: customer)
+		let attribution = try await makeSDK(api, programId: "program-1").claimCode("CREATOR", customer: customer)
 
 		let request = try #require(api.requests.first)
 		#expect(attribution.isAttributed)
@@ -66,7 +66,7 @@ struct ReleaseTests {
 		#expect(request.path == "/v1/attribution/claim-code")
 		#expect(
 			try JSONSerialization.jsonObject(with: request.body) as? NSDictionary == [
-				"projectId": "project-1",
+				"programId": "program-1",
 				"code": "CREATOR",
 				"customer": ["provider": "revenuecat", "externalId": "customer-1"]
 			]
@@ -108,7 +108,7 @@ struct ReleaseTests {
 	func sharedInstance() throws {
 		#expect(throws: AffiliationOSError.self) { try AffiliationOS.shared }
 
-		let configured = AffiliationOS.configure(.init(projectId: "project-1"))
+		let configured = AffiliationOS.configure(.init(programId: "program-1"))
 
 		#expect(try AffiliationOS.shared === configured)
 	}
@@ -125,8 +125,8 @@ struct ReleaseTests {
 		#expect(device.osVersion == UIDevice.current.systemVersion)
 	}
 
-	/// A unique project by default: results are stored per project, and tests share the same storage.
-	private func makeSDK(_ api: StubAPI, projectId: String = UUID().uuidString) -> AffiliationOS {
-		return AffiliationOS(configuration: .init(projectId: projectId, apiBaseURL: api.baseURL))
+	/// A unique program by default: results are stored per program, and tests share the same storage.
+	private func makeSDK(_ api: StubAPI, programId: String = UUID().uuidString) -> AffiliationOS {
+		return AffiliationOS(configuration: .init(programId: programId, apiBaseURL: api.baseURL))
 	}
 }

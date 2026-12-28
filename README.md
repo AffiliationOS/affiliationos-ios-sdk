@@ -51,7 +51,7 @@ Purchases are never reported by the device. They come from RevenueCat, so commis
 
 You also need:
 
-- an [AffiliationOS](https://affiliationos.com) project, with RevenueCat connected in **Settings → Integrations**
+- an [AffiliationOS](https://affiliationos.com) program, with RevenueCat connected in **Settings → Integrations**
 - the [RevenueCat SDK](https://github.com/RevenueCat/purchases-ios) in your app
 
 ## Installation
@@ -65,13 +65,13 @@ You also need:
    https://github.com/AffiliationOS/affiliationos-ios-sdk
    ```
 
-3. Choose **Up to Next Minor Version** from `0.2.0`, then add **AffiliationOS** to your app target.
+3. Choose **Up to Next Minor Version** from `0.3.0`, then add **AffiliationOS** to your app target.
 
 ### Package.swift
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/AffiliationOS/affiliationos-ios-sdk", .upToNextMinor(from: "0.2.0"))
+    .package(url: "https://github.com/AffiliationOS/affiliationos-ios-sdk", .upToNextMinor(from: "0.3.0"))
 ],
 targets: [
     .target(
@@ -98,7 +98,7 @@ import SwiftUI
 struct YourApp: App {
     init() {
         Purchases.configure(withAPIKey: "<revenuecat-public-key>")
-        AffiliationOS.configure(.init(projectId: "<your-project-id>"))
+        AffiliationOS.configure(.init(programId: "<your-program-id>"))
     }
 
     var body: some Scene {
@@ -110,7 +110,7 @@ struct YourApp: App {
 }
 ```
 
-You can find your project ID in your project settings on the [AffiliationOS web app](https://app.affiliationos.com).
+You can find your program ID in your program settings on the [AffiliationOS web app](https://app.affiliationos.com).
 It is not a secret, so it can safely ship in your app.
 
 ### 2. Attribute installs from affiliate links
@@ -170,8 +170,8 @@ Every method throws an `AffiliationOSError`:
 | `.customer(.notFound)` | RevenueCat does not know this customer |
 | `.customer(.notEligible)` | The customer already used the app before being referred |
 | `.customer(.alreadyAttributed)` | The customer is attributed to another affiliate |
-| `.project(.notFound)` | No project has the configured ID |
-| `.project(.archived)` | The project is archived |
+| `.program(.notFound)` | No program has the configured ID |
+| `.program(.archived)` | The program is archived |
 | `.requestFailed(statusCode:)` | AffiliationOS refused the request for another reason |
 | `.invalidResponse` | The response could not be read |
 
@@ -222,7 +222,7 @@ No. It is distributed as a precompiled, signed XCFramework. Swift Package Manage
 
 <br />
 
-No. Once RevenueCat is connected to your AffiliationOS project, purchases and renewals are tracked automatically.
+No. Once RevenueCat is connected to your AffiliationOS program, purchases and renewals are tracked automatically.
 
 </details>
 
@@ -241,7 +241,7 @@ Not yet. RevenueCat is currently the only supported customer provider.
 <br />
 
 Most installs don't come from an affiliate, so `isAttributed` is usually `false`. If you expected a match, check that
-the link was opened on the same device before the first launch, and within your project's click lookback window.
+the link was opened on the same device before the first launch, and within your program's click lookback window.
 Call `resetInstallAttribution()` before trying again.
 
 </details>

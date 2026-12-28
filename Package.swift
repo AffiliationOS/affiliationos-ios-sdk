@@ -13,8 +13,8 @@ let package = Package(
 	targets: [
 		.binaryTarget(
 			name: "AffiliationOS",
-			url: "https://github.com/AffiliationOS/affiliationos-ios-sdk/releases/download/0.2.0/AffiliationOS.xcframework.zip",
-			checksum: "4946b3d5dba0f2e73606a77ae9f019742b5ea780f44da6f81a1a077a3e7f7d71"
+			url: "https://github.com/AffiliationOS/affiliationos-ios-sdk/releases/download/0.3.0/AffiliationOS.xcframework.zip",
+			checksum: "c746f835e5a9266aa56f6f64ba6210360cab6635adc477d347b4d24b579b6f2b"
 		)
 	]
 )
